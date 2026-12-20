@@ -20,12 +20,12 @@ jobs:
           - { os: ubuntu-22.04, file: vpxmedia-sync-linux-x86_64 }
           - { os: ubuntu-22.04-arm, file: vpxmedia-sync-linux-arm64 }
           - { os: windows-latest, file: vpxmedia-sync-windows-x86_64.exe }
-          - { os: macos-14, file: vpxmedia-sync-macos-arm64.zip }
+          - { os: macos-15, file: vpxmedia-sync-macos-arm64.zip }
           - { os: macos-15-intel, file: vpxmedia-sync-macos-x86_64.zip }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Tk libraries (Linux)
@@ -55,7 +55,7 @@ jobs:
         run: |
           dist/vpxmedia-sync.app/Contents/MacOS/vpxmedia-sync --version
           cd dist && ditto -c -k --keepParent vpxmedia-sync.app "${{ matrix.file }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.file }}
           path: dist/${{ matrix.file }}
@@ -67,7 +67,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: out
           merge-multiple: true
