@@ -262,7 +262,7 @@ class App:
         self.bar.grid(row=0, column=1, sticky="ew", padx=(PAD, 0))
 
         self.log = ScrolledText(outer, height=12, wrap="word", state="disabled",
-                                font=("TkFixedFont", 10), relief="flat", borderwidth=1)
+                                font="TkFixedFont", relief="flat", borderwidth=1)
         self.log.grid(row=3, column=0, sticky="nsew", pady=(PAD, 0))
 
         self.buttons = [self.login_btn, self.profile_btn, self.folders_btn, self.send_btn,

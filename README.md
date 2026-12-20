@@ -5,6 +5,8 @@ info, audio…) from the [vpxmedia](https://media.vpinplay.com) library. It
 runs on Linux, macOS and Windows as a single file, with a window or from
 the command line.
 
+![The vpxmedia-sync window after a download](docs/screenshot.png)
+
 ## How a sync works
 
 1. **Send table list.** The client scans your tables and sends their
