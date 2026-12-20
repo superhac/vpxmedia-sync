@@ -129,7 +129,15 @@ section 7.2):
 PyInstaller builds only for the system it runs on. The GitHub Actions
 workflow (`.github/workflows/build.yml`) builds all five files. A tag
 `v<version>` that matches `vpxmedia_sync/__init__.py` publishes them as a
-release.
+release. A tag that doesn't match fails the build and publishes nothing.
+
+To release: set `__version__` in `vpxmedia_sync/__init__.py`, commit and
+push, then tag that commit and push the tag:
+
+```
+git tag v1.0.0
+git push origin v1.0.0
+```
 
 Locally (Python 3.10 or newer, with Tk):
 
